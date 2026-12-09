@@ -11,6 +11,7 @@ const POSITIONS = [
     location: '',
     type:     'Position of Responsibility',
     icon:     'groups',
+    certUrl:  'https://drive.google.com/file/d/1qM0Xb-sxp-4TrokkX4CDzEzniP1sdNoh/view?usp=sharing',
     desc:     'Organized technical and non-technical events including FRESHCODE, Treasure Hunt, Pitcher Perfect, and industrial visits. Coordinated event execution and collaborated with teams to boost student engagement and campus tech culture.',
     tags:     ['Event Leadership', 'Web & Tech Ops', 'Team Coordination'],
   },
@@ -27,6 +28,7 @@ const CERTIFICATIONS = [
     achievement: '87% · Elite · Top 1%',
     isTopRank:   true,
     icon:        'account_tree',
+    certUrl:     'https://drive.google.com/file/d/1xKT-WCy-7mjKlJFBValQYo_4iPAecgkl/view?usp=sharing',
     desc:        'Completed a rigorous 12-week NPTEL course covering algorithm design and analysis, data structures, computational complexity and problem-solving techniques, achieving an Elite certification with a Top 1% ranking and an overall score of 87%.',
     tags:        ['Algorithms', 'Data Structures', 'Complexity Analysis', 'Problem Solving'],
   },
@@ -40,6 +42,7 @@ const CERTIFICATIONS = [
     achievement: '76% · Elite',
     isTopRank:   false,
     icon:        'analytics',
+    certUrl:     'https://drive.google.com/file/d/1RVyOaPWL3Gdo5mhj9E6uOBWyf9IvpmbP/view?usp=sharing',
     desc:        'Successfully completed the NPTEL Python for Data Science course, developing a foundation in Python programming, data manipulation, analytical workflows and data science fundamentals, earning an Elite certification with a score of 76%.',
     tags:        ['Python', 'NumPy', 'Pandas', 'Data Science', 'Data Analysis'],
   },
@@ -53,6 +56,7 @@ const CERTIFICATIONS = [
     achievement: 'Microsoft Certified',
     isTopRank:   false,
     icon:        'cloud',
+    certUrl:     'https://drive.google.com/file/d/1pNCTiK73qaPHfKhNfF81oeqOFCANACPx/view?usp=sharing',
     desc:        'Earned Microsoft Azure certification, building foundational and practical competence in cloud architecture, compute instances, virtual networks, Azure App Services, Blob storage, resource management, and cloud security / IAM fundamentals.',
     tags:        ['Microsoft Azure', 'Cloud Architecture', 'IAM & Security', 'Cloud Deployment'],
   },
@@ -164,21 +168,52 @@ function EntryRow({ entry, index, isDark }) {
         >
           {entry.desc}
         </p>
-        <div className="flex flex-wrap gap-2 pt-1">
-          {entry.tags.map((tag, j) => (
-            <span
-              key={j}
-              className="px-3 py-1 rounded-full text-xs font-medium"
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="flex flex-wrap gap-2">
+            {entry.tags.map((tag, j) => (
+              <span
+                key={j}
+                className="px-3 py-1 rounded-full text-xs font-medium"
+                style={{
+                  fontFamily: "'Space Mono', monospace",
+                  backgroundColor: cardBg,
+                  border: `1px solid ${isDark ? 'rgba(250,245,238,0.12)' : 'rgba(58,39,30,0.15)'}`,
+                  color: textHead,
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          {entry.certUrl && (
+            <a
+              href={entry.certUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 shrink-0"
               style={{
                 fontFamily: "'Space Mono', monospace",
-                backgroundColor: cardBg,
-                border: `1px solid ${isDark ? 'rgba(250,245,238,0.12)' : 'rgba(58,39,30,0.15)'}`,
-                color: textHead,
+                backgroundColor: isDark ? 'rgba(217,93,40,0.14)' : 'rgba(217,93,40,0.10)',
+                border: '1px solid rgba(217,93,40,0.45)',
+                color: 'var(--copper)',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.backgroundColor = 'var(--copper)'
+                e.currentTarget.style.color = '#ffffff'
+                e.currentTarget.style.boxShadow = '0 0 14px rgba(217,93,40,0.35)'
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.backgroundColor = isDark ? 'rgba(217,93,40,0.14)' : 'rgba(217,93,40,0.10)'
+                e.currentTarget.style.color = 'var(--copper)'
+                e.currentTarget.style.boxShadow = 'none'
               }}
             >
-              {tag}
-            </span>
-          ))}
+              <span className="material-symbols-outlined text-sm">workspace_premium</span>
+              <span>View Certificate</span>
+              <span className="material-symbols-outlined text-xs">open_in_new</span>
+            </a>
+          )}
         </div>
       </div>
     </div>

@@ -3,19 +3,63 @@ import { personal, contact } from '../data/portfolioData'
 
 export default function Contact({ theme = 'dark' }) {
   const isDark = theme === 'dark'
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [activeSubject, setActiveSubject] = useState(contact.subjects[0])
-  const [status, setStatus] = useState('')
+  const [sending, setSending] = useState(false)
+  const [status, setStatus] = useState({ type: '', text: '' })
 
   const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
 
-  const handleSubmit = e => {
-    e.preventDefault()
-    // Open email client with prefilled details
-    const subjectLine = encodeURIComponent(`[Portfolio] ${activeSubject || form.subject || 'Inquiry'} from ${form.name}`)
+  const buildMailtoHref = () => {
+    const subjectLine = encodeURIComponent(`[Portfolio] ${activeSubject || 'Inquiry'} from ${form.name}`)
     const bodyContent = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\nSubject: ${activeSubject}\n\nMessage:\n${form.message}`)
-    window.location.href = `mailto:${personal.email}?subject=${subjectLine}&body=${bodyContent}`
-    setStatus('Opening your email client...')
+    return `mailto:${personal.email}?subject=${subjectLine}&body=${bodyContent}`
+  }
+
+  const handleSubmit = async e => {
+    e.preventDefault()
+    if (sending) return
+
+    setSending(true)
+    setStatus({ type: '', text: '' })
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${personal.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          _replyto: form.email,
+          _subject: `[Portfolio] ${activeSubject} — from ${form.name}`,
+          inquiry_type: activeSubject,
+          message: form.message,
+        }),
+      })
+
+      const data = await response.json()
+
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        setStatus({
+          type: 'success',
+          text: `Message sent directly to ${personal.email}!`,
+        })
+        setForm({ name: '', email: '', message: '' })
+      } else {
+        throw new Error(data.message || 'Unable to send via FormSubmit')
+      }
+    } catch {
+      setStatus({
+        type: 'fallback',
+        text: 'Could not reach mail relay. Opening your email client...',
+      })
+      window.location.href = buildMailtoHref()
+    } finally {
+      setSending(false)
+    }
   }
 
   const cardBg     = isDark ? 'var(--espresso-card)'     : 'var(--cream-card)'
@@ -179,22 +223,26 @@ export default function Contact({ theme = 'dark' }) {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold uppercase tracking-wider text-white transition-all duration-300"
+                disabled={sending}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold uppercase tracking-wider text-white transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.8125rem', backgroundColor: 'var(--copper)' }}
-                onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'var(--copper-hover)'; e.currentTarget.style.boxShadow = '0 0 20px rgba(217,93,40,0.4)' }}
+                onMouseEnter={e => { if (!sending) { e.currentTarget.style.backgroundColor = 'var(--copper-hover)'; e.currentTarget.style.boxShadow = '0 0 20px rgba(217,93,40,0.4)' } }}
                 onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'var(--copper)'; e.currentTarget.style.boxShadow = 'none' }}
               >
-                <span>Send Message</span>
-                <span className="material-symbols-outlined text-base">send</span>
+                <span>{sending ? 'Sending...' : 'Send Message'}</span>
+                <span className="material-symbols-outlined text-base">{sending ? 'hourglass_top' : 'send'}</span>
               </button>
 
-              {status && (
-                <span className="text-xs font-semibold" style={{ fontFamily: "'Space Mono', monospace", color: 'var(--copper)' }}>
-                  {status}
-                </span>
+              {status.text && (
+                <div className="flex items-center gap-2 text-xs font-semibold" style={{ fontFamily: "'Space Mono', monospace", color: status.type === 'success' ? '#4ade80' : 'var(--copper)' }}>
+                  <span className="material-symbols-outlined text-sm">
+                    {status.type === 'success' ? 'check_circle' : 'info'}
+                  </span>
+                  <span>{status.text}</span>
+                </div>
               )}
             </div>
           </form>

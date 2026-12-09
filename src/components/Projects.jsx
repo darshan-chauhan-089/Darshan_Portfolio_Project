@@ -1,11 +1,9 @@
-/* Projects.jsx — Section 04
-   Redesigned Projects Showcase:
-   - Exactly 3 project cards in a single horizontal row on desktop (lg:grid-cols-3)
-   - Image preview / terminal box removed to give full card area to rich info & tags
-   - Rewritten concise, professional, recruiter-friendly descriptions
-   - Authentic, comprehensive tech tag pills
-   - GITHUB link on bottom-left, subtly animated floating LIVE DEMO on bottom-right
-   - Viewport-balanced compact layout with zero unnecessary vertical scrolling
+/* Projects.jsx — Section 02
+   Projects Showcase:
+   - 3 project cards in a single horizontal row on desktop (lg:grid-cols-3)
+   - Landing page preview image at the top of each card (project-1, project-2, project-3)
+   - Concise, recruiter-friendly descriptions & authentic tech tags
+   - GITHUB link on bottom-left, animated floating LIVE DEMO on bottom-right
 */
 
 import { useState } from 'react'
@@ -18,6 +16,7 @@ const FILTERS = [
 
 function ProjectCard({ item, index, total, isDark }) {
   const cardBg     = isDark ? 'var(--espresso-card)'     : 'var(--cream-card)'
+  const mediaBg    = isDark ? 'var(--espresso-surface)'  : 'var(--cream-elevated)'
   const tagBg      = isDark ? 'var(--espresso-surface)'  : 'var(--cream-surface)'
   const borderBase = isDark ? 'rgba(250,245,238,0.10)'   : 'rgba(58,39,30,0.12)'
   const textHead   = isDark ? 'var(--offwhite-headline)' : 'var(--espresso-headline)'
@@ -28,7 +27,7 @@ function ProjectCard({ item, index, total, isDark }) {
 
   return (
     <div
-      className="p-5 sm:p-6 rounded-2xl flex flex-col justify-between h-full transition-all duration-300 group shadow-md"
+      className="rounded-2xl overflow-hidden flex flex-col justify-between h-full transition-all duration-300 group shadow-md"
       style={{
         backgroundColor: cardBg,
         border: `1px solid ${borderBase}`,
@@ -42,83 +41,102 @@ function ProjectCard({ item, index, total, isDark }) {
         e.currentTarget.style.transform = 'translateY(0)'
       }}
     >
-      {/* ── Top Area: Badges & Metadata ── */}
+      {/* ── Top Area: Landing Page Preview Image + Content ── */}
       <div>
-        {/* Optional Achievement Badge (JanAwaaz Top 12 Finalist) */}
-        {item.achievement && (
-          <div className="mb-3">
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-white text-[10px] sm:text-[11px] uppercase font-bold tracking-wider shadow-sm"
-              style={{
-                fontFamily: "'Space Mono', monospace",
-                backgroundColor: 'var(--copper)',
-              }}
-            >
-              <span className="material-symbols-outlined text-xs">emoji_events</span>
-              Top 12 Finalist
-            </span>
-          </div>
-        )}
+        {/* Landing page preview screenshot */}
+        <div
+          className="relative overflow-hidden border-b"
+          style={{
+            aspectRatio: '16/9',
+            backgroundColor: mediaBg,
+            borderColor: borderBase,
+          }}
+        >
+          <img
+            src={item.image}
+            alt={`${item.title} landing page`}
+            loading="lazy"
+            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
 
-        {/* Category Label & Card Index */}
-        <div className="flex items-center justify-between mb-3">
-          <span
-            className="text-[10px] uppercase tracking-widest font-bold"
-            style={{ fontFamily: "'Space Mono', monospace", color: 'var(--copper)' }}
-          >
-            {item.category.toUpperCase()}
-          </span>
-          <span
-            className="text-[10px] uppercase tracking-wider"
-            style={{ fontFamily: "'Space Mono', monospace", color: textSubtle }}
-          >
-            {String(index + 1).padStart(2, '0')} // {String(total).padStart(2, '0')}
-          </span>
+          {/* Optional Achievement Badge (JanAwaaz Top 12 Finalist) */}
+          {item.achievement && (
+            <div className="absolute top-2.5 left-2.5 z-10">
+              <span
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-white text-[10px] uppercase font-bold tracking-wider shadow-md"
+                style={{
+                  fontFamily: "'Space Mono', monospace",
+                  backgroundColor: 'var(--copper)',
+                }}
+              >
+                <span className="material-symbols-outlined text-xs">emoji_events</span>
+                Top 12 Finalist
+              </span>
+            </div>
+          )}
         </div>
 
-        {/* Project Title */}
-        <h3
-          className="text-lg sm:text-xl font-bold mb-3 transition-colors group-hover:text-[--copper] leading-snug"
-          style={{ fontFamily: "'Syne', sans-serif", color: textHead }}
-        >
-          {item.title}
-        </h3>
-
-        {/* Rewritten Concise & Recruiter-Friendly Description */}
-        <p
-          className="text-xs sm:text-sm leading-relaxed mb-5"
-          style={{ fontFamily: "'Manrope', sans-serif", color: textMuted }}
-        >
-          {item.desc}
-        </p>
-
-        {/* All Relevant Technology Tags */}
-        <div className="flex flex-wrap gap-1.5 mb-6">
-          {item.tags.map((tag, i) => (
+        <div className="p-5 pb-0">
+          {/* Category Label & Card Index */}
+          <div className="flex items-center justify-between mb-2">
             <span
-              key={i}
-              className="px-2.5 py-1 rounded-md text-[9px] sm:text-[10px] font-medium tracking-wider transition-colors"
-              style={{
-                fontFamily: "'Space Mono', monospace",
-                backgroundColor: tagBg,
-                border: `1px solid ${borderBase}`,
-                color: textHead,
-              }}
+              className="text-[10px] uppercase tracking-widest font-bold"
+              style={{ fontFamily: "'Space Mono', monospace", color: 'var(--copper)' }}
             >
-              {tag}
+              {item.category.toUpperCase()}
             </span>
-          ))}
+            <span
+              className="text-[10px] uppercase tracking-wider"
+              style={{ fontFamily: "'Space Mono', monospace", color: textSubtle }}
+            >
+              {String(index + 1).padStart(2, '0')} // {String(total).padStart(2, '0')}
+            </span>
+          </div>
+
+          {/* Project Title */}
+          <h3
+            className="text-lg font-bold mb-2.5 transition-colors group-hover:text-[--copper] leading-snug"
+            style={{ fontFamily: "'Syne', sans-serif", color: textHead }}
+          >
+            {item.title}
+          </h3>
+
+          {/* Concise & Recruiter-Friendly Description */}
+          <p
+            className="text-xs sm:text-[13px] leading-relaxed mb-4"
+            style={{ fontFamily: "'Manrope', sans-serif", color: textMuted }}
+          >
+            {item.desc}
+          </p>
+
+          {/* All Relevant Technology Tags */}
+          <div className="flex flex-wrap gap-1.5 mb-5">
+            {item.tags.map((tag, i) => (
+              <span
+                key={i}
+                className="px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-medium tracking-wider transition-colors"
+                style={{
+                  fontFamily: "'Space Mono', monospace",
+                  backgroundColor: tagBg,
+                  border: `1px solid ${borderBase}`,
+                  color: textHead,
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* ── Bottom Footer: GitHub (Left) + Animated Live Demo (Right) ── */}
       <div
-        className="flex items-center justify-between pt-4 mt-auto"
+        className="flex items-center justify-between px-5 py-3.5 mt-auto"
         style={{ borderTop: `1px solid ${borderBase}` }}
       >
         {/* Bottom Left: GitHub Link */}
         <a
-          href={item.github || 'https://github.com/darshan-chauhan-089'}
+          href={item.github}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-bold uppercase transition-colors"
@@ -126,7 +144,7 @@ function ProjectCard({ item, index, total, isDark }) {
           onMouseEnter={e => { e.currentTarget.style.color = 'var(--copper)' }}
           onMouseLeave={e => { e.currentTarget.style.color = textMuted }}
         >
-          <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+          <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
           </svg>
           <span>GITHUB</span>
@@ -154,21 +172,16 @@ function ProjectCard({ item, index, total, isDark }) {
           </a>
         ) : (
           <span
-            className="animate-demo-float inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-all duration-200 select-none cursor-default"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider select-none"
             style={{
               fontFamily: "'Space Mono', monospace",
-              backgroundColor: 'rgba(217,93,40,0.12)',
-              border: '1px solid rgba(217,93,40,0.35)',
-              color: 'var(--copper)',
-              animationDelay: `${index * 0.75}s`,
+              backgroundColor: tagBg,
+              border: `1px solid ${borderBase}`,
+              color: textSubtle,
             }}
-            title="Live demo link available on request"
+            title="Source code available on GitHub"
           >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[--copper] opacity-75" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[--copper]" />
-            </span>
-            <span>LIVE DEMO</span>
+            <span>HACKATHON BUILD</span>
           </span>
         )}
       </div>

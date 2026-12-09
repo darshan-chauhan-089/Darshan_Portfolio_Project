@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   Design-token CSS custom properties
+   Mirrors the Stitch / DESIGN.md palette exactly
+   ───────────────────────────────────────────── */
+@layer base {
+  /* Scrollbar hidden */
+  ::-webkit-scrollbar { display: none; }
+  * { scrollbar-width: none; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+  }
+
+  /* Smooth scrolling with fixed navbar clearance offset */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem; /* 104px ensures headers are not hidden by the 80px fixed navbar */
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  /* ── Light theme (warm cream / almond linen) ── */
+  :root {
+    --bg-base:             #F6F2EB;
+    --bg-surface:          #EFE8DE;
+    --bg-card:             #E5DCD0;
+    --bg-elevated:         #DBD1C3;
+
+    --text-headline:       #221610;
+    --text-body:           #3A271E;
+    --text-muted:          #685144;
+    --text-subtle:         #8D7566;
+
+    --border-color:        rgba(58, 39, 30, 0.12);
+    --border-card:         rgba(58, 39, 30, 0.10);
+    --border-subtle:       rgba(58, 39, 30, 0.08);
+
+    /* Token Aliases */
+    --cream-base:          #F6F2EB;
+    --cream-surface:       #EFE8DE;
+    --cream-card:          #E5DCD0;
+    --cream-elevated:      #DBD1C3;
+    --espresso-headline:   #221610;
+    --espresso-body:       #3A271E;
+    --espresso-muted:      #685144;
+    --espresso-subtle:     #8D7566;
+    --border-light:        rgba(58, 39, 30, 0.12);
+
+    /* ── Accent: Burnished Copper ── */
+    --copper:              #D95D28;
+    --copper-hover:        #E56D38;
+    --copper-dark:         #BF4C1B;
+    --copper-glow:         rgba(217, 93, 40, 0.28);
+  }
+
+  /* ── Dark theme (roasted espresso) ── */
+  html.dark {
+    --bg-base:             #16100C;
+    --bg-surface:          #201712;
+    --bg-card:             #2C201A;
+    --bg-elevated:         #382A22;
+
+    --text-headline:       #FAF5EE;
+    --text-body:           #D9CBC0;
+    --text-muted:          #AA998C;
+    --text-subtle:         #7F6F63;
+
+    --border-color:        rgba(250, 245, 238, 0.10);
+    --border-card:         rgba(250, 245, 238, 0.08);
+    --border-subtle:       rgba(250, 245, 238, 0.06);
+
+    /* Override cream variables in dark mode so legacy styles also flip seamlessly */
+    --cream-base:          #16100C;
+    --cream-surface:       #201712;
+    --cream-card:          #2C201A;
+    --cream-elevated:      #382A22;
+
+    --espresso-base:       #16100C;
+    --espresso-surface:    #201712;
+    --espresso-card:       #2C201A;
+    --espresso-elevated:   #382A22;
+
+    --espresso-headline:   #FAF5EE;
+    --offwhite-headline:   #FAF5EE;
+    --espresso-body:       #D9CBC0;
+    --almond-body:         #D9CBC0;
+    --espresso-muted:      #AA998C;
+    --taupe-muted:         #AA998C;
+    --espresso-subtle:     #7F6F63;
+    --taupe-subtle:        #7F6F63;
+
+    --border-light:        rgba(250, 245, 238, 0.10);
+    --border-dark:         rgba(250, 245, 238, 0.10);
+  }
+
+  /* ── Typography defaults ── */
+  body {
+    font-family: 'Manrope', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Selection colour ── */
+  ::selection {
+    background-color: var(--copper);
+    color: #ffffff;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Utility: Material Symbols helper
+   ───────────────────────────────────────────── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+  display: inline-flex;
+}
+
+/* ─────────────────────────────────────────────
+   Copper glow animation
+   ───────────────────────────────────────────── */
+@keyframes copper-pulse {
+  0%, 100% { box-shadow: 0 0 6px 1px var(--copper-glow); }
+  50%       { box-shadow: 0 0 14px 4px var(--copper-glow); }
+}
+
+.animate-copper-pulse {
+  animation: copper-pulse 2.4s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────
+   Skills Constellation: Smooth Floating Keyframes
+   GPU-accelerated translate3d for 60fps animations
+   ───────────────────────────────────────────── */
+@keyframes float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(5px, 4px, 0);
+  }
+}
+
+@keyframes float-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4px, -5px, 0);
+  }
+}
+
+@keyframes float-d {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4px, -4px, 0);
+  }
+}
+
+.float-a {
+  animation-name: float-a;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.float-b {
+  animation-name: float-b;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.float-c {
+  animation-name: float-c;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.float-d {
+  animation-name: float-d;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-a,
+  .float-b,
+  .float-c,
+  .float-d {
+    animation: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Live Demo Button Floating Animation
+   Subtle continuous vertical floating cycle
+   ───────────────────────────────────────────── */
+@keyframes demo-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+.animate-demo-float {
+  animation: demo-float 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-demo-float {
+    animation: none !important;
+  }
+}
+
+

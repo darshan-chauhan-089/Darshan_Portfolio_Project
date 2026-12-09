@@ -1,0 +1,935 @@
+<!DOCTYPE html><html class="dark" lang="en" style="overflow-y: auto; scroll-behavior: smooth;"><head></head><body class="bg-cream-base dark:bg-espresso-base font-body-md text-espresso-body dark:text-almond-body antialiased selection:bg-copper selection:text-white transition-colors duration-300 min-h-screen" id="top" style="overflow-y: visible; min-height: 100vh;"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+  @layer base {
+    html, body { margin: 0; padding: 0; }
+    body { overscroll-behavior: none; }
+    main > :first-child { margin-top: 0 !important; }
+    main > :last-child { margin-bottom: 0 !important; }
+  }
+  ::-webkit-scrollbar { display: none; }
+</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          'colors': {
+            // Sophisticated Brown Theme Palettes
+            // Light Theme Palette (Warm cream & soft almond linen)
+            'cream-base': '#F6F2EB',
+            'cream-surface': '#EFE8DE',
+            'cream-card': '#E5DCD0',
+            'cream-elevated': '#DBD1C3',
+            'espresso-headline': '#221610',
+            'espresso-body': '#3A271E',
+            'espresso-muted': '#685144',
+            'espresso-subtle': '#8D7566',
+            'border-light': 'rgba(58, 39, 30, 0.12)',
+
+            // Dark Theme Palette (Rich roasted espresso)
+            'espresso-base': '#16100C',
+            'espresso-surface': '#201712',
+            'espresso-card': '#2C201A',
+            'espresso-elevated': '#382A22',
+            'offwhite-headline': '#FAF5EE',
+            'almond-body': '#D9CBC0',
+            'taupe-muted': '#AA998C',
+            'taupe-subtle': '#7F6F63',
+            'border-dark': 'rgba(250, 245, 238, 0.1)',
+
+            // Shared Accent: Vibrant Burnished Copper
+            'copper': {
+              'DEFAULT': '#D95D28',
+              'hover': '#E56D38',
+              'dark': '#BF4C1B',
+              'glow': 'rgba(217, 93, 40, 0.28)'
+            }
+          },
+          'borderRadius': {
+            'DEFAULT': '0.125rem',
+            'lg': '0.25rem',
+            'xl': '0.5rem',
+            'full': '0.75rem'
+          },
+          'spacing': {
+            'gutter': '1.5rem',
+            'space-xs': '0.25rem',
+            'margin-tablet': '2rem',
+            'space-xl': '4rem',
+            'space-md': '1rem',
+            'gutter-mobile': '1rem',
+            'margin-mobile': '1.25rem',
+            'space-sm': '0.5rem',
+            'margin': '4rem',
+            'gutter-tablet': '1.25rem',
+            'space-lg': '2rem'
+          },
+          'fontFamily': {
+            'label-sm': ['Space Mono', 'monospace'],
+            'body-md': ['Manrope', 'sans-serif'],
+            'display-xl-mobile': ['Syne', 'sans-serif'],
+            'display-lg-mobile': ['Syne', 'sans-serif'],
+            'headline-sm': ['Manrope', 'sans-serif'],
+            'headline-lg': ['Syne', 'sans-serif'],
+            'body-lg': ['Manrope', 'sans-serif'],
+            'headline-md': ['Syne', 'sans-serif'],
+            'display-xl': ['Syne', 'sans-serif'],
+            'label-md': ['Space Mono', 'monospace'],
+            'body-sm': ['Manrope', 'sans-serif'],
+            'display-lg': ['Syne', 'sans-serif']
+          },
+          'fontSize': {
+            'label-sm': ['0.6875rem', { 'lineHeight': '0.875rem', 'letterSpacing': '0.08em', 'fontWeight': '400' }],
+            'body-md': ['1rem', { 'lineHeight': '1.625rem', 'letterSpacing': '0', 'fontWeight': '400' }],
+            'display-xl-mobile': ['3rem', { 'lineHeight': '3.25rem', 'letterSpacing': '-0.03em', 'fontWeight': '800' }],
+            'display-lg-mobile': ['2.25rem', { 'lineHeight': '2.5rem', 'letterSpacing': '-0.02em', 'fontWeight': '700' }],
+            'headline-sm': ['1.25rem', { 'lineHeight': '1.75rem', 'letterSpacing': '-0.01em', 'fontWeight': '600' }],
+            'headline-lg': ['2.25rem', { 'lineHeight': '2.75rem', 'letterSpacing': '-0.02em', 'fontWeight': '700' }],
+            'body-lg': ['1.125rem', { 'lineHeight': '1.875rem', 'letterSpacing': '-0.01em', 'fontWeight': '400' }],
+            'headline-md': ['1.75rem', { 'lineHeight': '2.25rem', 'letterSpacing': '-0.01em', 'fontWeight': '600' }],
+            'display-xl': ['5.5rem', { 'lineHeight': '5.75rem', 'letterSpacing': '-0.04em', 'fontWeight': '800' }],
+            'label-md': ['0.8125rem', { 'lineHeight': '1rem', 'letterSpacing': '0.06em', 'fontWeight': '700' }],
+            'body-sm': ['0.875rem', { 'lineHeight': '1.375rem', 'letterSpacing': '0', 'fontWeight': '400' }],
+            'display-lg': ['3.75rem', { 'lineHeight': '4rem', 'letterSpacing': '-0.03em', 'fontWeight': '700' }]
+          }
+        }
+      }
+    };
+  </script>
+
+
+<!-- Top Navbar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-cream-base/90 dark:bg-espresso-base/90 backdrop-blur-md border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] shadow-[0_4px_24px_rgba(34,22,16,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.45)] transition-colors duration-300">
+<div class="h-20 w-full px-margin-mobile md:px-margin-tablet lg:px-margin flex items-center justify-between gap-gutter">
+<div class="flex items-center gap-space-md">
+<a class="flex items-center gap-space-sm focus:outline-none group" data-path="work-projects" href="#top">
+<div class="h-8 w-8 rounded-lg bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] flex items-center justify-center text-copper font-label-md text-sm font-bold group-hover:border-copper transition-colors">
+  EV
+</div>
+<span class="flex flex-col">
+<span class="font-headline-sm text-headline-sm uppercase text-espresso-headline dark:text-offwhite-headline group-hover:text-copper transition-colors leading-tight font-bold">Elena Vance</span>
+<span class="font-label-sm text-label-sm uppercase text-espresso-subtle dark:text-taupe-muted tracking-wider hidden sm:block">Principal Designer &amp; Creative Director</span>
+</span>
+</a>
+</div>
+<nav class="hidden xl:flex items-center gap-space-lg">
+<a aria-current="page" class="font-label-md text-label-md uppercase transition-colors duration-150 text-copper font-bold" data-path="work-projects" href="#projects">Work / Projects</a>
+<a class="font-label-md text-label-md uppercase text-espresso-muted dark:text-almond-body hover:text-espresso-headline dark:hover:text-offwhite-headline transition-colors duration-150" data-path="education" href="#education">Education</a>
+<a class="font-label-md text-label-md uppercase text-espresso-muted dark:text-almond-body hover:text-espresso-headline dark:hover:text-offwhite-headline transition-colors duration-150" data-path="experience" href="#experience">Experience</a>
+<a class="font-label-md text-label-md uppercase text-espresso-muted dark:text-almond-body hover:text-espresso-headline dark:hover:text-offwhite-headline transition-colors duration-150" data-path="contact" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-space-md">
+<!-- Dual Brown Theme Toggle Pill -->
+<div class="flex items-center p-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] shadow-inner" id="theme-toggle-container">
+<button aria-label="Switch to Warm Almond Light Theme" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-label-sm uppercase font-semibold transition-all duration-200 text-espresso-muted dark:text-taupe-muted hover:text-copper" id="theme-btn-light" type="button" fdprocessedid="rb1gx">
+<span class="material-symbols-outlined text-[15px]">light_mode</span>
+<span class="hidden sm:inline">Light</span>
+</button>
+<button aria-label="Switch to Roasted Espresso Dark Theme" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-label-sm uppercase font-semibold transition-all duration-200 bg-copper text-white shadow-sm" id="theme-btn-dark" type="button" fdprocessedid="hxfhar">
+<span class="material-symbols-outlined text-[15px]">dark_mode</span>
+<span class="hidden sm:inline">Dark</span>
+</button>
+</div>
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)]">
+<span class="w-2 h-2 rounded-full bg-copper animate-pulse shadow-[0_0_8px_rgba(217,93,40,0.8)]"></span>
+<span class="font-label-sm text-label-sm uppercase text-espresso-muted dark:text-almond-body">Available for Q3/Q4</span>
+</div>
+<a class="hidden sm:inline-flex items-center px-space-md py-2 rounded-full bg-copper hover:bg-copper-hover text-white font-label-sm text-label-sm uppercase font-bold tracking-wider hover:shadow-[0_0_16px_rgba(217,93,40,0.4)] transition-all duration-200" data-path="contact" href="#contact">Get in Touch</a>
+<div class="flex items-center pl-1">
+<img alt="Elena Vance profile thumbnail" class="w-8 h-8 rounded-full object-cover border-2 border-copper" src="https://lh3.googleusercontent.com/aida/ALJJyrD151nxrOBynkPNcqBuj-MWoGVMB53977xCej8JaDNiw9mKfy03-iXF6fUeEatfkvRHGi_tSAQVS1cLpHNTNebM0-DQThASx2tD4S70lzqhSIGtMTFY8gdH2UrxPLbaIIZS0QvdF_1Wx9ylEdUONp32akhZgD50Hl5pwjtqmhcv5odi4g411VlOfu0nbI07SGMMvYI_e_KvNjM_YA9es247kbgjOrQFCL7RCdveG3U">
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-20 bg-cream-base dark:bg-espresso-base min-h-[calc(100vh-20rem)] transition-colors duration-300">
+<div class="flex flex-col w-full">
+<!-- 1. SPLIT HERO SECTION -->
+<section class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin pt-12 md:pt-16 pb-20 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] relative">
+<!-- Subtle radial ambient glow -->
+<div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-copper/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
+<!-- Left Column: Name, Subtitle, Intro & CTAs -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] shadow-sm w-fit">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-copper opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-copper"></span>
+</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-espresso-muted dark:text-taupe-muted">Available for Select Advisory &amp; Q3/Q4 Commissions</span>
+</div>
+<div class="flex flex-col gap-4 py-2 border-l-2 border-copper pl-4 md:pl-6">
+<h1 class="flex flex-col font-display-lg text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter text-espresso-headline dark:text-offwhite-headline font-extrabold leading-[0.92]">
+<span class="tracking-tight">ELENA</span>
+<span class="tracking-tighter">VANCE</span>
+</h1>
+<div class="flex flex-col gap-1 pt-1">
+<p class="font-label-md text-xs md:text-sm uppercase tracking-widest text-copper font-bold leading-tight">
+      Principal Designer
+    </p>
+<span class="font-label-sm text-[10px] md:text-xs uppercase tracking-widest text-espresso-subtle dark:text-taupe-muted font-medium">
+      &amp; Creative Director
+    </span>
+</div>
+</div>
+<p class="font-body-lg text-lg md:text-xl text-espresso-muted dark:text-almond-body max-w-2xl leading-relaxed pt-2">
+  Crafting digital artifacts at the intersection of system design &amp; human intuition. Previously leading core design systems at <span class="text-espresso-headline dark:text-offwhite-headline font-semibold underline decoration-copper/60 underline-offset-4">Stripe</span> and <span class="text-espresso-headline dark:text-offwhite-headline font-semibold underline decoration-copper/60 underline-offset-4">Linear</span>.
+</p><div class="flex flex-wrap items-center gap-2.5 pt-3">
+  <a href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] text-espresso-headline dark:text-offwhite-headline hover:border-copper hover:text-copper transition-colors font-label-sm text-xs uppercase font-semibold tracking-wider shadow-sm">
+    <span class="material-symbols-outlined text-[15px] text-copper">description</span>
+    <span>View Resume</span>
+  </a>
+  <a href="#" download="" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] text-espresso-headline dark:text-offwhite-headline hover:border-copper hover:text-copper transition-colors font-label-sm text-xs uppercase font-semibold tracking-wider shadow-sm">
+    <span class="material-symbols-outlined text-[15px] text-copper">download</span>
+    <span>Download Resume</span>
+  </a>
+  <a href="https://github.com" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] text-espresso-headline dark:text-offwhite-headline hover:border-copper hover:text-copper transition-colors font-label-sm text-xs uppercase font-semibold tracking-wider shadow-sm">
+    <svg class="w-3.5 h-3.5 fill-current text-copper" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path></svg>
+    <span>GitHub Profile</span>
+  </a>
+  <a href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] text-espresso-headline dark:text-offwhite-headline hover:border-copper hover:text-copper transition-colors font-label-sm text-xs uppercase font-semibold tracking-wider shadow-sm">
+    <svg class="w-3.5 h-3.5 fill-current text-copper" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+    <span>LinkedIn Profile</span>
+  </a>
+</div>
+<div class="flex flex-wrap items-center gap-4 pt-4">
+<a class="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-copper text-white font-label-md text-label-md uppercase font-bold tracking-wider transition-all duration-300 hover:bg-copper-hover hover:shadow-[0_0_20px_rgba(217,93,40,0.45)]" href="#projects">
+<span>Explore Projects</span>
+<span class="material-symbols-outlined text-base transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-md text-label-md uppercase tracking-wider hover:border-copper/60 hover:text-copper transition-colors" href="#contact">
+<span>Get in Touch</span>
+</a>
+</div>
+</div>
+<!-- Right Column: Framed Editorial Portrait -->
+<div class="lg:col-span-5 flex justify-center lg:justify-end">
+<div class="w-full max-w-md rounded-2xl bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] p-3 shadow-xl dark:shadow-2xl relative group hover:border-copper/50 transition-all duration-300">
+<div class="relative overflow-hidden rounded-xl aspect-[3/4] bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]">
+<img alt="Elena Vance — Principal Designer &amp; Creative Director" class="w-full h-full object-cover object-top filter brightness-[0.98] dark:brightness-95 contrast-105 group-hover:scale-[1.02] transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ALJJyrD151nxrOBynkPNcqBuj-MWoGVMB53977xCej8JaDNiw9mKfy03-iXF6fUeEatfkvRHGi_tSAQVS1cLpHNTNebM0-DQThASx2tD4S70lzqhSIGtMTFY8gdH2UrxPLbaIIZS0QvdF_1Wx9ylEdUONp32akhZgD50Hl5pwjtqmhcv5odi4g411VlOfu0nbI07SGMMvYI_e_KvNjM_YA9es247kbgjOrQFCL7RCdveG3U">
+<div class="absolute inset-0 bg-gradient-to-t from-espresso-headline/40 dark:from-espresso-base/70 via-transparent to-transparent pointer-events-none"></div>
+</div>
+<div class="flex items-center justify-between pt-3 px-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-espresso-subtle dark:text-taupe-muted">Zurich • London • Remote</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-copper font-bold">Ed. 2024.2</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 01: EDUCATION -->
+<section class="w-full bg-cream-surface dark:bg-espresso-surface py-20 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] transition-colors duration-300" id="education"><div class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin">
+  <div class="flex items-center justify-between pb-10 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] mb-12">
+    <div class="flex items-center gap-3">
+      <span class="font-label-sm text-label-sm uppercase text-copper font-bold tracking-widest">[ 01 ]</span>
+      <h2 class="font-headline-lg text-headline-lg uppercase text-espresso-headline dark:text-offwhite-headline font-bold">Education</h2>
+    </div>
+    <span class="font-label-sm text-label-sm uppercase text-espresso-subtle dark:text-taupe-muted tracking-wider hidden sm:block">Academic Foundation</span>
+  </div>
+
+  <!-- Editorial Chronological Timeline -->
+  <div class="relative max-w-4xl mx-auto flex flex-col gap-12 pl-6 sm:pl-10">
+    <!-- Vertical Timeline Rail -->
+    <div class="absolute left-[7px] sm:left-[11px] top-4 bottom-4 w-px bg-gradient-to-b from-copper via-copper/40 to-copper/10 pointer-events-none"></div>
+
+    <!-- Milestone 1: MFA ZHdK -->
+    <div class="relative flex flex-col gap-4 group">
+      <!-- Milestone Node Indicator -->
+      <div class="absolute -left-[30px] sm:-left-[46px] top-1.5 flex items-center justify-center">
+        <div class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-cream-surface dark:bg-espresso-surface border-2 border-copper flex items-center justify-center shadow-[0_0_8px_rgba(217,93,40,0.5)] transition-transform duration-300 group-hover:scale-125">
+          <span class="w-1.5 h-1.5 rounded-full bg-copper"></span>
+        </div>
+      </div>
+
+      <!-- Milestone Card Container -->
+      <div class="p-6 sm:p-8 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 shadow-sm flex flex-col gap-6 transition-all duration-300">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full bg-copper text-white font-label-sm text-xs uppercase font-bold tracking-widest shadow-sm">2016 — 2018</span>
+            <span class="font-label-sm text-xs uppercase tracking-wider text-copper font-semibold">Postgraduate Degree</span>
+          </div>
+          <span class="font-label-sm text-xs uppercase tracking-wider text-espresso-subtle dark:text-taupe-muted">Zurich, Switzerland</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h3 class="font-headline-md text-2xl sm:text-3xl font-bold text-espresso-headline dark:text-offwhite-headline group-hover:text-copper transition-colors">
+            M.F.A. in Interaction Design
+          </h3>
+          <p class="font-label-md text-sm uppercase tracking-wider text-copper font-bold">
+            Zurich University of the Arts (ZHdK)
+          </p>
+        </div>
+
+        <p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body leading-relaxed">
+          Focused on spatial ergonomics, kinetic typography, and tactile human-machine interfaces. Master's thesis investigated real-time generative feedback models for wearable spatial computing arrays, defended with highest institutional honors.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-copper font-bold uppercase tracking-wider">
+            <span class="material-symbols-outlined text-sm">military_tech</span> Summa Cum Laude
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+            <span class="material-symbols-outlined text-sm text-copper">verified</span> Swiss Design Award Finalist
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+            Distinct Thesis Award
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Milestone 2: BSc ETH Zurich -->
+    <div class="relative flex flex-col gap-4 group">
+      <!-- Milestone Node Indicator -->
+      <div class="absolute -left-[30px] sm:-left-[46px] top-1.5 flex items-center justify-center">
+        <div class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-cream-surface dark:bg-espresso-surface border-2 border-copper flex items-center justify-center shadow-[0_0_8px_rgba(217,93,40,0.5)] transition-transform duration-300 group-hover:scale-125">
+          <span class="w-1.5 h-1.5 rounded-full bg-copper"></span>
+        </div>
+      </div>
+
+      <!-- Milestone Card Container -->
+      <div class="p-6 sm:p-8 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 shadow-sm flex flex-col gap-6 transition-all duration-300">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-copper/50 text-copper font-label-sm text-xs uppercase font-bold tracking-widest">2012 — 2016</span>
+            <span class="font-label-sm text-xs uppercase tracking-wider text-copper font-semibold">Undergraduate Degree</span>
+          </div>
+          <span class="font-label-sm text-xs uppercase tracking-wider text-espresso-subtle dark:text-taupe-muted">Zurich, Switzerland</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h3 class="font-headline-md text-2xl sm:text-3xl font-bold text-espresso-headline dark:text-offwhite-headline group-hover:text-copper transition-colors">
+            B.Sc. in Computer Science &amp; Visual Arts
+          </h3>
+          <p class="font-label-md text-sm uppercase tracking-wider text-copper font-bold">
+            ETH Zurich
+          </p>
+        </div>
+
+        <p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body leading-relaxed">
+          Dual-track curriculum bridging real-time graphics programming, shader mathematics, computational geometry, and Swiss modernist grid systems. Conducted research on perceptual latency in multi-touch and stylus digitizers.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-copper font-bold uppercase tracking-wider">
+            <span class="material-symbols-outlined text-sm">military_tech</span> Valedictorian Track
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+            <span class="material-symbols-outlined text-sm text-copper">school</span> HCI Lab Research Fellow
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+            Graphics Programming Chair
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Milestone 3: Foundation in Fine Arts & Applied Typography -->
+    <div class="relative flex flex-col gap-4 group">
+      <!-- Milestone Node Indicator -->
+      <div class="absolute -left-[30px] sm:-left-[46px] top-1.5 flex items-center justify-center">
+        <div class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-copper/60 flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-125">
+          <span class="w-1.5 h-1.5 rounded-full bg-copper/70"></span>
+        </div>
+      </div>
+
+      <!-- Milestone Card Container -->
+      <div class="p-6 sm:p-8 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 shadow-sm flex flex-col gap-6 transition-all duration-300">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] text-espresso-muted dark:text-taupe-muted font-label-sm text-xs uppercase font-bold tracking-widest">2011 — 2012</span>
+            <span class="font-label-sm text-xs uppercase tracking-wider text-espresso-subtle dark:text-taupe-muted font-medium">Preparatory Fellowship</span>
+          </div>
+          <span class="font-label-sm text-xs uppercase tracking-wider text-espresso-subtle dark:text-taupe-muted">Basel, Switzerland</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h3 class="font-headline-md text-xl sm:text-2xl font-bold text-espresso-headline dark:text-offwhite-headline group-hover:text-copper transition-colors">
+            Foundation in Fine Arts &amp; Applied Typography
+          </h3>
+          <p class="font-label-md text-sm uppercase tracking-wider text-copper font-bold">
+            Basel School of Design (Schule für Gestaltung Basel)
+          </p>
+        </div>
+
+        <p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body leading-relaxed">
+          Rigorous foundation in typographic geometry, optical kerning traditions, letterpress printing, and constructivist layout methodology prior to computational specialization.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+            <span class="material-symbols-outlined text-sm text-copper">brush</span> Swiss Typographic Foundation
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+            Excellence in Letterpress
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<!-- SECTION 02: EXPERIENCE -->
+<section class="w-full py-20 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] bg-cream-base dark:bg-espresso-base transition-colors duration-300" id="experience">
+<div class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin">
+<div class="flex items-center justify-between pb-10 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] mb-12">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase text-copper font-bold tracking-widest">[ 02 ]</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-espresso-headline dark:text-offwhite-headline font-bold">Experience</h2>
+</div>
+<span class="font-label-sm text-label-sm uppercase text-espresso-subtle dark:text-taupe-muted tracking-wider hidden sm:block">10+ Years Craft</span>
+</div>
+<div class="flex flex-col divide-y divide-[rgba(58,39,30,0.12)] dark:divide-[rgba(250,245,238,0.1)] border-y border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)]">
+<!-- Role 1: Stripe -->
+<div class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:bg-cream-surface/60 dark:hover:bg-espresso-surface/50 px-4 rounded-lg transition-colors">
+<div class="lg:col-span-4 flex flex-col gap-1">
+<span class="font-label-sm text-xs uppercase tracking-widest text-copper font-bold">2021 — 2024</span>
+<h3 class="font-headline-md text-xl md:text-2xl font-bold text-espresso-headline dark:text-offwhite-headline">Principal Designer</h3>
+<span class="font-label-md text-sm uppercase tracking-wider text-espresso-muted dark:text-almond-body">Stripe • San Francisco / Remote</span>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-3">
+<p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body leading-relaxed">
+  Architected Stripe's next-generation global design system and developer-facing financial telemetry surfaces across 40+ product teams.
+</p>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-3 py-1 rounded-full bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Design Systems</span>
+<span class="px-3 py-1 rounded-full bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Fintech Telemetry</span>
+<span class="px-3 py-1 rounded-full bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Cross-Org Leadership</span>
+</div>
+</div>
+</div>
+<!-- Role 2: Linear -->
+<div class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:bg-cream-surface/60 dark:hover:bg-espresso-surface/50 px-4 rounded-lg transition-colors">
+<div class="lg:col-span-4 flex flex-col gap-1">
+<span class="font-label-sm text-xs uppercase tracking-widest text-copper font-bold">2019 — 2021</span>
+<h3 class="font-headline-md text-xl md:text-2xl font-bold text-espresso-headline dark:text-offwhite-headline">Staff Product Designer</h3>
+<span class="font-label-md text-sm uppercase tracking-wider text-espresso-muted dark:text-almond-body">Linear • Zurich / Remote</span>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-3">
+<p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body leading-relaxed">
+  Led core interaction architecture, keyboard-first command workflows, and high-frame-rate UI engineering for Linear's flagship issue-tracking workspace.
+</p>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-3 py-1 rounded-full bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Keyboard-First UX</span>
+<span class="px-3 py-1 rounded-full bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">60fps WebGL / Canvas</span>
+<span class="px-3 py-1 rounded-full bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Product Strategy</span>
+</div>
+</div>
+</div>
+<!-- Role 3: Apple -->
+<div class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:bg-cream-surface/60 dark:hover:bg-espresso-surface/50 px-4 rounded-lg transition-colors">
+<div class="lg:col-span-4 flex flex-col gap-1">
+<span class="font-label-sm text-xs uppercase tracking-widest text-copper font-bold">2016 — 2019</span>
+<h3 class="font-headline-md text-xl md:text-2xl font-bold text-espresso-headline dark:text-offwhite-headline">Senior Interaction Designer</h3>
+<span class="font-label-md text-sm uppercase tracking-wider text-espresso-muted dark:text-almond-body">Apple • Cupertino, CA</span>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-3">
+<p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body leading-relaxed">
+  Designed foundational spatial gestures, haptic micro-interactions, and ambient HUD prototypes within the Special Projects Group.
+</p>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-3 py-1 rounded-full bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Spatial Ergonomics</span>
+<span class="px-3 py-1 rounded-full bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Haptic Systems</span>
+<span class="px-3 py-1 rounded-full bg-copper/10 border border-copper font-label-sm text-xs text-copper font-bold">4 Patents Granted</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 03: PRIMARY SKILLS & LANGUAGES -->
+<section class="w-full bg-cream-surface dark:bg-espresso-surface py-20 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] transition-colors duration-300" id="skills">
+<div class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin"><div class="flex items-center justify-between pb-10 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] mb-12"><div class="flex items-center gap-3"><span class="font-label-sm text-label-sm uppercase text-copper font-bold tracking-widest">[ 03 ]</span><h2 class="font-headline-lg text-headline-lg uppercase text-espresso-headline dark:text-offwhite-headline font-bold">Primary Skills &amp; Languages</h2></div><span class="font-label-sm text-label-sm uppercase text-espresso-subtle dark:text-taupe-muted tracking-wider hidden sm:block">Technical Arsenal</span></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-8"><div class="lg:col-span-8 flex flex-col gap-8"><div class="flex flex-col gap-4"><div class="flex items-center justify-between"><span class="font-label-md text-label-md uppercase tracking-wider text-espresso-subtle dark:text-taupe-muted">Core Technologies &amp; Languages</span><span class="font-label-sm text-xs text-copper font-bold uppercase tracking-wider">Engineering Foundations</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="p-5 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex items-center justify-between hover:border-copper/40 transition-colors"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-surface dark:bg-espresso-surface flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">data_object</span></div><span class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">JavaScript / TypeScript</span></div><span class="px-2.5 py-1 rounded-full bg-copper/10 border border-copper font-label-sm text-xs text-copper font-bold uppercase tracking-wider">Expert</span></div><div class="p-5 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex items-center justify-between hover:border-copper/40 transition-colors"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-surface dark:bg-espresso-surface flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">widgets</span></div><span class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">React &amp; Next.js</span></div><span class="px-2.5 py-1 rounded-full bg-copper/10 border border-copper font-label-sm text-xs text-copper font-bold uppercase tracking-wider">Expert</span></div><div class="p-5 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex items-center justify-between hover:border-copper/40 transition-colors"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-surface dark:bg-espresso-surface flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">dns</span></div><span class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">Node.js</span></div><span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-copper/85 font-bold uppercase tracking-wider">Advanced</span></div><div class="p-5 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex items-center justify-between hover:border-copper/40 transition-colors"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-surface dark:bg-espresso-surface flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">terminal</span></div><span class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">Java</span></div><span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-copper/85 font-bold uppercase tracking-wider">Advanced</span></div></div></div><div class="flex flex-col gap-4"><div class="flex items-center justify-between"><span class="font-label-md text-label-md uppercase tracking-wider text-espresso-subtle dark:text-taupe-muted">AI &amp; Specialized Systems</span><span class="font-label-sm text-xs text-copper font-bold uppercase tracking-wider">Advanced Domains</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="p-5 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex items-center justify-between hover:border-copper/40 transition-colors"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-surface dark:bg-espresso-surface flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">account_tree</span></div><span class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">Systems Architecture</span></div><span class="px-2.5 py-1 rounded-full bg-copper/10 border border-copper font-label-sm text-xs text-copper font-bold uppercase tracking-wider">Expert</span></div><div class="p-5 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex items-center justify-between hover:border-copper/40 transition-colors"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-surface dark:bg-espresso-surface flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">psychology</span></div><span class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">AI &amp; Machine Learning</span></div><span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-copper/85 font-bold uppercase tracking-wider">Advanced</span></div><div class="p-5 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex items-center justify-between hover:border-copper/40 transition-colors"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-surface dark:bg-espresso-surface flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">view_in_ar</span></div><span class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">Spatial Computing</span></div><span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-copper/85 font-bold uppercase tracking-wider">Advanced</span></div><div class="p-5 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex items-center justify-between hover:border-copper/40 transition-colors"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-surface dark:bg-espresso-surface flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">deployed_code</span></div><span class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">WebGL &amp; GLSL Shaders</span></div><span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline uppercase tracking-wider">Proficient</span></div></div></div></div><div class="lg:col-span-4 flex flex-col gap-4"><div class="flex items-center justify-between"><span class="font-label-md text-label-md uppercase tracking-wider text-espresso-subtle dark:text-taupe-muted">Spoken Languages</span><span class="font-label-sm text-xs text-copper font-bold uppercase tracking-wider">Fluency</span></div><div class="p-6 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex flex-col gap-4"><div class="p-4 rounded-lg bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.08)] flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-card dark:bg-espresso-card flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">language</span></div><div><h4 class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">English</h4><p class="font-label-sm text-xs text-espresso-subtle dark:text-taupe-muted uppercase">Native / Bilingual</p></div></div><span class="px-2.5 py-1 rounded-full bg-copper/10 border border-copper font-label-sm text-xs text-copper font-bold uppercase tracking-wider">Native</span></div><div class="p-4 rounded-lg bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.08)] flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-card dark:bg-espresso-card flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">translate</span></div><div><h4 class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">German</h4><p class="font-label-sm text-xs text-espresso-subtle dark:text-taupe-muted uppercase">Full Professional</p></div></div><span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-copper font-bold uppercase tracking-wider">Fluent</span></div><div class="p-4 rounded-lg bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.08)] flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-cream-card dark:bg-espresso-card flex items-center justify-center text-copper"><span class="material-symbols-outlined text-lg">forum</span></div><div><h4 class="font-headline-sm text-base font-bold text-espresso-headline dark:text-offwhite-headline">French</h4><p class="font-label-sm text-xs text-espresso-subtle dark:text-taupe-muted uppercase">Professional Working</p></div></div><span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-card border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline uppercase tracking-wider">Proficient</span></div></div></div></div></div>
+</section>
+<!-- SECTION 04: PROJECTS -->
+<section class="w-full py-24 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] bg-cream-base dark:bg-espresso-base transition-colors duration-300" id="projects">
+<div class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin flex flex-col gap-12">
+<!-- Section Title & Filter Tags -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)]">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase text-copper font-bold tracking-widest">[ 04 ]</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-espresso-headline dark:text-offwhite-headline font-bold">Projects</h2>
+</div>
+<p class="font-body-md text-espresso-muted dark:text-almond-body">Selected digital systems, spatial ergonomics, and generative software products.</p>
+</div>
+<!-- Filter Chips -->
+<div class="flex flex-wrap items-center gap-2" id="project-filters">
+<button class="px-4 py-2 rounded-full bg-copper text-white font-label-sm text-label-sm uppercase font-bold tracking-wider transition-all filter-btn active shadow-[0_0_12px_rgba(217,93,40,0.35)]" data-filter="all" fdprocessedid="e6iph9">All Works (14)</button>
+<button class="px-4 py-2 rounded-full bg-cream-surface dark:bg-espresso-card hover:bg-cream-card dark:hover:bg-espresso-elevated text-espresso-muted dark:text-taupe-muted hover:text-espresso-headline dark:hover:text-offwhite-headline font-label-sm text-label-sm uppercase tracking-wider transition-all filter-btn border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)]" data-filter="spatial" fdprocessedid="fiqzyc">Spatial &amp; Hardware (3)</button>
+<button class="px-4 py-2 rounded-full bg-cream-surface dark:bg-espresso-card hover:bg-cream-card dark:hover:bg-espresso-elevated text-espresso-muted dark:text-taupe-muted hover:text-espresso-headline dark:hover:text-offwhite-headline font-label-sm text-label-sm uppercase tracking-wider transition-all filter-btn border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)]" data-filter="ai" fdprocessedid="xjxu2">AI &amp; Creative Tools (2)</button>
+<button class="px-4 py-2 rounded-full bg-cream-surface dark:bg-espresso-card hover:bg-cream-card dark:hover:bg-espresso-elevated text-espresso-muted dark:text-taupe-muted hover:text-espresso-headline dark:hover:text-offwhite-headline font-label-sm text-label-sm uppercase tracking-wider transition-all filter-btn border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)]" data-filter="fintech" fdprocessedid="g4r5ew">Fintech &amp; SaaS (4)</button>
+<button class="px-4 py-2 rounded-full bg-cream-surface dark:bg-espresso-card hover:bg-cream-card dark:hover:bg-espresso-elevated text-espresso-muted dark:text-taupe-muted hover:text-espresso-headline dark:hover:text-offwhite-headline font-label-sm text-label-sm uppercase tracking-wider transition-all filter-btn border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)]" data-filter="systems" fdprocessedid="c0a6urn">Design Systems (5)</button>
+</div>
+</div>
+<!-- Primary Featured Case Studies Grid -->
+<div class="grid grid-cols-1 gap-16" id="projects-grid">
+<!-- PROJECT 01: Aurora OS -->
+<article class="project-card group rounded-2xl bg-cream-surface dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] overflow-hidden hover:border-copper/60 transition-all duration-300 shadow-xl" data-category="spatial systems">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+<div class="lg:col-span-7 overflow-hidden bg-espresso-surface dark:bg-black/40 relative aspect-video lg:aspect-auto min-h-[360px] lg:min-h-[500px]">
+<img alt="Aurora OS spatial computing system case study" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" src="https://lh3.googleusercontent.com/aida/ALJJyrD96SF8BdmrrJpuF-k6_8LfqiHiHxPmTj7X8mJH-reK1doGqlhr05V6-qYygX2sZnVzV2XoqoR7cLNHseHrJERSYXEQ5_E0EuW4YH4ucl9iZRtbvdQzofv0hYZnA9L-fG9GWuUQyl9TLuEh_G3uSlPqW4zQxZDkZEPCgeZ2AkE5q-yh9_H43IqS1Rc3VoH9NIp0O05U0RPtQ5DbiVYjCCsCRoeL-PYosDzWP3lrg08">
+<div class="absolute top-4 left-4 flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-espresso-base/85 backdrop-blur-md text-offwhite-headline font-label-sm text-xs uppercase tracking-wider border border-[rgba(250,245,238,0.15)]">Spatial OS / XR</span>
+<span class="px-3 py-1 rounded-full bg-copper text-white font-label-sm text-xs uppercase font-bold tracking-wider shadow-sm">Jan 2024 — Present</span>
+</div>
+</div>
+<div class="lg:col-span-5 p-8 md:p-12 flex flex-col justify-between gap-8 bg-cream-card dark:bg-espresso-elevated border-t lg:border-t-0 lg:border-l border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)]">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] pb-3">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-espresso-subtle dark:text-taupe-muted">01 // 03 • Core Case Study</span>
+<span class="font-label-sm text-label-sm text-copper font-bold uppercase tracking-wider">VisionOS / WebXR</span>
+</div>
+<h3 class="font-headline-lg text-2xl md:text-3xl font-bold uppercase text-espresso-headline dark:text-offwhite-headline tracking-tight group-hover:text-copper transition-colors">
+  Aurora OS — Spatial Computing System
+</h3>
+<p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body leading-relaxed">
+  Next-generation mixed reality operating system designed from the atomic level. Multi-modal spatial design language bridging physical gesture physics, variable depth typography, and adaptive ambient luminosity.
+</p><div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-[11px] text-espresso-headline dark:text-offwhite-headline"><span class="text-copper font-bold">Feb 2024:</span> Architecture &amp; Kernel</span><span class="px-2.5 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-[11px] text-espresso-headline dark:text-offwhite-headline"><span class="text-copper font-bold">Jun 2024:</span> Spatial Engine &amp; Beta</span><span class="px-2.5 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-[11px] text-espresso-headline dark:text-offwhite-headline"><span class="text-copper font-bold">Oct 2024:</span> V1.0 Release</span></div><div class="flex flex-wrap items-center gap-2 pt-1"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8"></path><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse></svg>VisionOS / WebXR</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96 1.01-3.1-.97.04-2.15.65-2.85 1.47-.62.72-1.16 1.88-1.01 2.99 1.09.08 2.2-.56 2.85-1.36z"></path></svg>Swift</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>GLSL Shaders</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" x2="12" y1="22.08" y2="12"></line></svg>Three.js</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path></svg>Figma</span></div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+<span class="material-symbols-outlined text-sm text-copper">military_tech</span> Awwwards Site of the Year
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+<span class="material-symbols-outlined text-sm text-copper">verified</span> Fast Company Innovation
+</span>
+</div><div class="pt-4 pb-2 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] flex flex-col gap-2.5"><div class="flex items-center justify-between"><span class="font-label-sm text-[11px] uppercase tracking-widest text-espresso-subtle dark:text-taupe-muted font-semibold">Progression Timeline</span><span class="font-label-sm text-[10px] text-copper uppercase font-bold tracking-wider">Production Phases</span></div><div class="relative pl-4 space-y-3 before:absolute before:left-1.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-copper/30"><div class="relative flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"><span class="font-label-sm text-xs text-copper font-bold uppercase shrink-0">Q1 2023:</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Kernel &amp; Spatial Input Architecture</span></div></div><div class="relative flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"><span class="font-label-sm text-xs text-copper font-bold uppercase shrink-0">Q3 2023:</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Multi-modal Gestural Feedback &amp; Sub-millisecond Pipeline</span></div></div><div class="relative flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0 ring-2 ring-copper/20"></span><div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"><span class="font-label-sm text-xs text-copper font-bold uppercase shrink-0">Q1 2024:</span><span class="font-body-sm text-xs text-espresso-headline dark:text-offwhite-headline font-semibold">Ambient Spatial Luminosity &amp; Public Release</span></div></div></div></div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]"><div class="flex flex-col"><span class="font-label-sm text-xs uppercase text-espresso-subtle dark:text-taupe-muted">Role</span><span class="font-body-sm text-sm font-semibold text-espresso-headline dark:text-offwhite-headline">Principal Spatial Architect</span></div><div class="flex flex-wrap items-center gap-3"><a aria-label="View Source Code on GitHub" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 hover:text-copper text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs uppercase tracking-wider transition-colors" href="https://github.com" target="_blank"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path></svg><span>GitHub</span></a><a aria-label="Launch Live Spatial Demo" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 hover:text-copper text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs uppercase tracking-wider transition-colors group/demo" href="#contact"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-copper opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-copper"></span></span><span>Live Demo</span></a><a class="inline-flex items-center gap-1.5 font-label-md text-label-md uppercase tracking-wider text-copper hover:text-copper-hover transition-colors font-bold pl-1" href="#contact"><span>View Case Study</span><span class="material-symbols-outlined text-base">arrow_outward</span></a></div></div>
+</div>
+</div>
+</article>
+<!-- PROJECT 02: Forge AI -->
+<article class="project-card group rounded-2xl bg-cream-surface dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] overflow-hidden hover:border-copper/60 transition-all duration-300 shadow-xl" data-category="ai systems">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+<div class="lg:col-span-7 order-1 lg:order-2 overflow-hidden bg-espresso-surface dark:bg-black/40 relative aspect-video lg:aspect-auto min-h-[360px] lg:min-h-[500px]">
+<img alt="Forge AI generative 3D interface node graph case study" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" src="https://lh3.googleusercontent.com/aida/ALJJyrDLE6xaSNQeg81WvaYHA2KDpeOsxBJvlO6PXCExhjG6eZAhbhIEAPgOUjDPctbaLKp0GslBT0SLcO3e9mm7CeJDo_o_4qlzjCroFAb-mL2OAk3DJupi--cDtaVd15Bb7_5J1H0G6_tK_fCFPgYLRrf4QFUsicze4xqyPG3sfj5uLyPiTO53iBEf-ic7qO_9oma7NAjGkvVpZo1pPBhlh9EjMun99vbqLLWHa7OafgIN">
+<div class="absolute top-4 left-4 flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-espresso-base/85 backdrop-blur-md text-offwhite-headline font-label-sm text-xs uppercase tracking-wider border border-[rgba(250,245,238,0.15)]">AI Workflows / Systems</span>
+<span class="px-3 py-1 rounded-full bg-copper text-white font-label-sm text-xs uppercase font-bold tracking-wider shadow-sm">Mar 2023 — Dec 2023</span>
+</div>
+</div>
+<div class="lg:col-span-5 order-2 lg:order-1 p-8 md:p-12 flex flex-col justify-between gap-8 bg-cream-card dark:bg-espresso-elevated border-t lg:border-t-0 lg:border-r border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)]">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] pb-3">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-espresso-subtle dark:text-taupe-muted">02 // 03 • Core Case Study</span>
+<span class="font-label-sm text-label-sm text-copper font-bold uppercase tracking-wider">Canvas / Graph Engine</span>
+</div>
+<h3 class="font-headline-lg text-2xl md:text-3xl font-bold uppercase text-espresso-headline dark:text-offwhite-headline tracking-tight group-hover:text-copper transition-colors">
+  Forge AI — Node Workspace for 3D Synthesis
+</h3>
+<p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body leading-relaxed">
+  Rethinking generative creative pipelines for hardware and industrial engineers. Interactive node-graph architectures paired with low-latency parameter controls and real-time WebGL mesh synthesis.
+</p><div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-[11px] text-espresso-headline dark:text-offwhite-headline"><span class="text-copper font-bold">Apr 2023:</span> Node Graph Core</span><span class="px-2.5 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-[11px] text-espresso-headline dark:text-offwhite-headline"><span class="text-copper font-bold">Aug 2023:</span> WebGL Pipeline</span><span class="px-2.5 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-[11px] text-espresso-headline dark:text-offwhite-headline"><span class="text-copper font-bold">Dec 2023:</span> Enterprise Rollout</span></div><div class="flex flex-wrap items-center gap-2 pt-1"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>React &amp; TypeScript</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" x2="12" y1="22.08" y2="12"></line></svg>WebGL / Three.js</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Node.js microservices</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a4 4 0 0 0 4 4 4 4 0 0 0 4-4v-2h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"></path></svg>Python / PyTorch</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>Tailwind CSS</span></div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+<span class="material-symbols-outlined text-sm text-copper">military_tech</span> Design Systems Best in Class
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+<span class="material-symbols-outlined text-sm text-copper">code</span> Zero Latency Canvas
+</span>
+</div><div class="pt-4 pb-2 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] flex flex-col gap-2.5"><div class="flex items-center justify-between"><span class="font-label-sm text-[11px] uppercase tracking-widest text-espresso-subtle dark:text-taupe-muted font-semibold">Progression Timeline</span><span class="font-label-sm text-[10px] text-copper uppercase font-bold tracking-wider">Architecture Phases</span></div><div class="relative pl-4 space-y-3 before:absolute before:left-1.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-copper/30"><div class="relative flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"><span class="font-label-sm text-xs text-copper font-bold uppercase shrink-0">Q2 2023:</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Node-Graph Engine &amp; Real-Time WebGL Mesh Synthesis</span></div></div><div class="relative flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"><span class="font-label-sm text-xs text-copper font-bold uppercase shrink-0">Q4 2023:</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Low-Latency Parameter Controls &amp; Reactive WebGPU Shaders</span></div></div><div class="relative flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0 ring-2 ring-copper/20"></span><div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"><span class="font-label-sm text-xs text-copper font-bold uppercase shrink-0">Q2 2024:</span><span class="font-body-sm text-xs text-espresso-headline dark:text-offwhite-headline font-semibold">Enterprise Multi-tenant Workspaces &amp; Core Production Rollout</span></div></div></div></div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]"><div class="flex flex-col"><span class="font-label-sm text-xs uppercase text-espresso-subtle dark:text-taupe-muted">Role</span><span class="font-body-sm text-sm font-semibold text-espresso-headline dark:text-offwhite-headline">Head of Design &amp; Front-End Proto</span></div><div class="flex flex-wrap items-center gap-3"><a aria-label="View Source Code on GitHub" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 hover:text-copper text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs uppercase tracking-wider transition-colors" href="https://github.com" target="_blank"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path></svg><span>GitHub</span></a><a aria-label="Launch Live AI Playground" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 hover:text-copper text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs uppercase tracking-wider transition-colors group/demo" href="#contact"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-copper opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-copper"></span></span><span>Live Demo</span></a><a class="inline-flex items-center gap-1.5 font-label-md text-label-md uppercase tracking-wider text-copper hover:text-copper-hover transition-colors font-bold pl-1" href="#contact"><span>View Case Study</span><span class="material-symbols-outlined text-base">arrow_outward</span></a></div></div>
+</div>
+</div>
+</article>
+<!-- PROJECT 03: Kinetix / Aurora Fintech -->
+<article class="project-card group rounded-2xl bg-cream-surface dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] overflow-hidden hover:border-copper/60 transition-all duration-300 shadow-xl" data-category="fintech systems">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+<div class="lg:col-span-7 overflow-hidden bg-espresso-surface dark:bg-black/40 relative aspect-video lg:aspect-auto min-h-[360px] lg:min-h-[500px]">
+<img alt="Kinetix Aurora high-frequency trading telemetry dashboard" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" src="https://lh3.googleusercontent.com/aida/ALJJyrA8bDxmiroymH_igIjhVnbTQcKcIp0wpD314L2y2mGGc0lQskX-3ONddej8nKQ5W27yTKCPyyGsFAyvtktObwIC6N-Xq0b7KPa92DANwgTzAINQExv9_03F4VnFn8heS2pLuJnCg2NAazpFVzYih7xb4UkDcMxRYtd0iMuIzBJuMgRJckkke1DXosXtCQvSq-Ldcm_zJIv6uc4q1Dmybi8aCPSwUH9MYhG73F1uZggo">
+<div class="absolute top-4 left-4 flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-espresso-base/85 backdrop-blur-md text-offwhite-headline font-label-sm text-xs uppercase tracking-wider border border-[rgba(250,245,238,0.15)]">Fintech / Analytics</span>
+<span class="px-3 py-1 rounded-full bg-copper text-white font-label-sm text-xs uppercase font-bold tracking-wider shadow-sm">Jan 2022 — Feb 2023</span>
+</div>
+</div>
+<div class="lg:col-span-5 p-8 md:p-12 flex flex-col justify-between gap-8 bg-cream-card dark:bg-espresso-elevated border-t lg:border-t-0 lg:border-l border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)]">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] pb-3">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-espresso-subtle dark:text-taupe-muted">03 // 03 • Core Case Study</span>
+<span class="font-label-sm text-label-sm text-copper font-bold uppercase tracking-wider">Trading Telemetry</span>
+</div>
+<h3 class="font-headline-lg text-2xl md:text-3xl font-bold uppercase text-espresso-headline dark:text-offwhite-headline tracking-tight group-hover:text-copper transition-colors">
+  Kinetix — Ultra-High Frequency Analytics
+</h3>
+<p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body leading-relaxed">
+  High-throughput institutional trading telemetry dashboard built for millisecond execution and zero cognitive friction. Rendered using custom WebGL canvas pipelines to visualize millions of micro-transactions.
+</p><div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-[11px] text-espresso-headline dark:text-offwhite-headline"><span class="text-copper font-bold">Jan 2022:</span> Protocol Inception</span><span class="px-2.5 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-[11px] text-espresso-headline dark:text-offwhite-headline"><span class="text-copper font-bold">Jul 2022:</span> Millisecond Engine</span><span class="px-2.5 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-[11px] text-espresso-headline dark:text-offwhite-headline"><span class="text-copper font-bold">Jan 2023:</span> Production Deployment</span></div><div class="flex flex-wrap items-center gap-2 pt-1"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m9 15 6-6M9 9h6v6"></path></svg>Next.js</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>Rust / WASM</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>Canvas2D / WebGL</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>High-Frequency Telemetry APIs</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs"><svg class="w-3.5 h-3.5 text-copper" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>Tailwind CSS</span></div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+<span class="material-symbols-outlined text-sm text-copper">trophy</span> Fintech Design Awards Gold
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline font-medium">
+<span class="material-symbols-outlined text-sm text-copper">speed</span> 60fps Telemetry Render
+</span>
+</div><div class="pt-4 pb-2 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] flex flex-col gap-2.5"><div class="flex items-center justify-between"><span class="font-label-sm text-[11px] uppercase tracking-widest text-espresso-subtle dark:text-taupe-muted font-semibold">Progression Timeline</span><span class="font-label-sm text-[10px] text-copper uppercase font-bold tracking-wider">Deployment Phases</span></div><div class="relative pl-4 space-y-3 before:absolute before:left-1.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-copper/30"><div class="relative flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"><span class="font-label-sm text-xs text-copper font-bold uppercase shrink-0">Q3 2022:</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Institutional Telemetry Engine &amp; Sub-millisecond Execution Model</span></div></div><div class="relative flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"><span class="font-label-sm text-xs text-copper font-bold uppercase shrink-0">Q1 2023:</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Canvas2D / WebGL Hardware-Accelerated Rendering Pipeline</span></div></div><div class="relative flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0 ring-2 ring-copper/20"></span><div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"><span class="font-label-sm text-xs text-copper font-bold uppercase shrink-0">Q4 2023:</span><span class="font-body-sm text-xs text-espresso-headline dark:text-offwhite-headline font-semibold">Global Liquidity Grid Integration &amp; Zero-Latency Benchmark</span></div></div></div></div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]"><div class="flex flex-col"><span class="font-label-sm text-xs uppercase text-espresso-subtle dark:text-taupe-muted">Role</span><span class="font-body-sm text-sm font-semibold text-espresso-headline dark:text-offwhite-headline">Lead Systems &amp; Visual Designer</span></div><div class="flex flex-wrap items-center gap-3"><a aria-label="View Source Code on GitHub" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 hover:text-copper text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs uppercase tracking-wider transition-colors" href="https://github.com" target="_blank"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path></svg><span>GitHub</span></a><a aria-label="Launch Live Analytics Telemetry" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 hover:text-copper text-espresso-headline dark:text-offwhite-headline font-label-sm text-xs uppercase tracking-wider transition-colors group/demo" href="#contact"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-copper opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-copper"></span></span><span>Live Demo</span></a><a class="inline-flex items-center gap-1.5 font-label-md text-label-md uppercase tracking-wider text-copper hover:text-copper-hover transition-colors font-bold pl-1" href="#contact"><span>View Case Study</span><span class="material-symbols-outlined text-base">arrow_outward</span></a></div></div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- SECTION 05: ACHIEVEMENTS -->
+<section class="w-full bg-cream-surface dark:bg-espresso-surface py-20 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] transition-colors duration-300" id="achievements">
+<div class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin">
+<div class="flex items-center justify-between pb-10 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] mb-12">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase text-copper font-bold tracking-widest">[ 05 ]</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-espresso-headline dark:text-offwhite-headline font-bold">Achievements</h2>
+</div>
+<span class="font-label-sm text-label-sm uppercase text-espresso-subtle dark:text-taupe-muted tracking-wider hidden sm:block">Recognition &amp; Impact</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"><div class="p-8 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 shadow-sm flex flex-col gap-3 transition-colors"><span class="font-label-md text-label-md uppercase tracking-wider text-copper font-bold">01 // Hackathon</span><h3 class="font-headline-sm text-xl text-espresso-headline dark:text-offwhite-headline font-bold tracking-tight">"Hack the Spring" Hackathon</h3><p class="font-body-sm text-body-sm text-espresso-muted dark:text-almond-body pt-2 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]">Participation in the Hack the Spring hackathon, collaborating on rapid prototyping and problem-solving.</p></div><div class="p-8 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 shadow-sm flex flex-col gap-3 transition-colors"><span class="font-label-md text-label-md uppercase tracking-wider text-copper font-bold">02 // Credential</span><h3 class="font-headline-sm text-xl text-espresso-headline dark:text-offwhite-headline font-bold tracking-tight">Certification Completed</h3><p class="font-body-sm text-body-sm text-espresso-muted dark:text-almond-body pt-2 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]">Completion of technical certification, demonstrating verified proficiency in modern software engineering.</p></div><div class="p-8 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 shadow-sm flex flex-col gap-3 transition-colors"><span class="font-label-md text-label-md uppercase tracking-wider text-copper font-bold">03 // Leadership</span><h3 class="font-headline-sm text-xl text-espresso-headline dark:text-offwhite-headline font-bold tracking-tight">IEEE Webmaster</h3><p class="font-body-sm text-body-sm text-espresso-muted dark:text-almond-body pt-2 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]">Experience gained serving as an IEEE Webmaster, managing web presence, accessibility, and technical updates.</p></div><div class="p-8 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 shadow-sm flex flex-col gap-3 transition-colors"><span class="font-label-md text-label-md uppercase tracking-wider text-copper font-bold">04 // Engineering</span><h3 class="font-headline-sm text-xl text-espresso-headline dark:text-offwhite-headline font-bold tracking-tight">FreeCodeCamp</h3><p class="font-body-sm text-body-sm text-espresso-muted dark:text-almond-body pt-2 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)]">Hands-on experience working with FreeCodeCamp, building responsive web projects and algorithmic solutions.</p></div></div>
+</div>
+</section>
+<!-- SECTION 06: PROFESSIONAL GOALS -->
+<section class="w-full bg-cream-surface dark:bg-espresso-surface py-20 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] transition-colors duration-300" id="certifications">
+<div class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin">
+<div class="flex items-center justify-between pb-10 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] mb-12">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase text-copper font-bold tracking-widest">[ 06 ]</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-espresso-headline dark:text-offwhite-headline font-bold">Certifications</h2>
+</div>
+<span class="font-label-sm text-label-sm uppercase text-espresso-subtle dark:text-taupe-muted tracking-wider hidden sm:block">Credentials &amp; Specializations</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Cert 1 -->
+<div class="p-8 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 shadow-sm flex flex-col justify-between gap-6 transition-all duration-200 group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-xs uppercase tracking-widest text-copper font-bold">AWS // Mar 2023 — Mar 2026</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-copper/10 border border-copper font-label-sm text-[10px] text-copper font-bold uppercase tracking-wider">AWS // Mar 2023 — Mar 2026</span>
+</div>
+<h3 class="font-headline-md text-xl md:text-2xl font-bold text-espresso-headline dark:text-offwhite-headline group-hover:text-copper transition-colors">AWS Solutions Architect — Professional</h3>
+<p class="font-label-md text-xs uppercase tracking-wider text-espresso-muted dark:text-almond-body">Amazon Web Services • Credential ID: AWS-PSA-88219</p>
+</div>
+<p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] pt-4 leading-relaxed">
+Advanced mastery of multi-region distributed cloud topologies, low-latency micro-frontend architectures, secure IAM policies, and elastic edge-compute infrastructure.
+</p>
+<div class="pt-4 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] flex flex-col gap-2.5"><span class="font-label-sm text-[10px] text-copper uppercase font-bold tracking-wider">AWS // Mar 2023 — Mar 2026</span><div class="relative pl-4 space-y-2.5 before:absolute before:left-1.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-copper/30"><div class="relative flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col"><span class="font-label-sm text-[11px] text-copper font-bold uppercase">AWS // Mar 2023 — Mar 2026</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Foundation &amp; Multi-Region Resiliency Architecture</span></div></div><div class="relative flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col"><span class="font-label-sm text-[11px] text-copper font-bold uppercase">AWS // Mar 2023 — Mar 2026</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Low-Latency Micro-Frontend &amp; Serverless Edge Mesh</span></div></div><div class="relative flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0 ring-2 ring-copper/20"></span><div class="flex flex-col"><span class="font-label-sm text-[11px] text-copper font-bold uppercase">AWS // Mar 2023 — Mar 2026</span><span class="font-body-sm text-xs text-espresso-headline dark:text-offwhite-headline font-semibold">Advanced Security &amp; Global Cloud Topology Recertification</span></div></div></div></div><div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Cloud Topologies</span>
+<span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Distributed Systems</span>
+<span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-copper font-bold">AWS // Mar 2023 — Mar 2026</span>
+</div>
+</div>
+<!-- Cert 2 -->
+<div class="p-8 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 shadow-sm flex flex-col justify-between gap-6 transition-all duration-200 group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-xs uppercase tracking-widest text-copper font-bold">Meta // Aug 2022 — Aug 2024</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-copper/10 border border-copper font-label-sm text-[10px] text-copper font-bold uppercase tracking-wider">Meta // Aug 2022 — Aug 2024</span>
+</div>
+<h3 class="font-headline-md text-xl md:text-2xl font-bold text-espresso-headline dark:text-offwhite-headline group-hover:text-copper transition-colors">Advanced Systems &amp; Front-End Architecture</h3>
+<p class="font-label-md text-xs uppercase tracking-wider text-espresso-muted dark:text-almond-body">Meta Technologies • Credential ID: META-FE-49120</p>
+</div>
+<p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] pt-4 leading-relaxed">
+Specialized in reactive token orchestration, high-frequency DOM scheduling, headless accessibility patterns, and atomic component systems for cross-platform scalability.
+</p>
+<div class="pt-4 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] flex flex-col gap-2.5"><span class="font-label-sm text-[10px] text-copper uppercase font-bold tracking-wider">Meta // Aug 2022 — Aug 2024</span><div class="relative pl-4 space-y-2.5 before:absolute before:left-1.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-copper/30"><div class="relative flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col"><span class="font-label-sm text-[11px] text-copper font-bold uppercase">Meta // Aug 2022 — Aug 2024</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Headless Component Design Systems &amp; Accessibility Standards</span></div></div><div class="relative flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col"><span class="font-label-sm text-[11px] text-copper font-bold uppercase">Meta // Aug 2022 — Aug 2024</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Concurrent DOM Scheduling &amp; High-Frequency Token Engines</span></div></div><div class="relative flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0 ring-2 ring-copper/20"></span><div class="flex flex-col"><span class="font-label-sm text-[11px] text-copper font-bold uppercase">Meta // Aug 2022 — Aug 2024</span><span class="font-body-sm text-xs text-espresso-headline dark:text-offwhite-headline font-semibold">Master Systems Architect Credential Verification</span></div></div></div></div><div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Design Tokens</span>
+<span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Component Systems</span>
+<span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-copper font-bold">Meta // Aug 2022 — Aug 2024</span>
+</div>
+</div>
+<!-- Cert 3 -->
+<div class="p-8 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] hover:border-copper/50 shadow-sm flex flex-col justify-between gap-6 transition-all duration-200 group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-xs uppercase tracking-widest text-copper font-bold">DeepLearning.AI // Jan 2024 — Jul 2024</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-copper/10 border border-copper font-label-sm text-[10px] text-copper font-bold uppercase tracking-wider">DeepLearning.AI // Jan 2024 — Jul 2024</span>
+</div>
+<h3 class="font-headline-md text-xl md:text-2xl font-bold text-espresso-headline dark:text-offwhite-headline group-hover:text-copper transition-colors">Generative AI &amp; LLM Application Architecture</h3>
+<p class="font-label-md text-xs uppercase tracking-wider text-espresso-muted dark:text-almond-body">DeepLearning.AI &amp; Stanford Online • Credential ID: DLAI-GENAI-1184</p>
+</div>
+<p class="font-body-md text-body-md text-espresso-muted dark:text-almond-body border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] pt-4 leading-relaxed">
+Production deployment of latent diffusion pipelines, agentic orchestration loops, low-latency streaming endpoints, and deterministic canvas interaction models.
+</p>
+<div class="pt-4 border-t border-[rgba(58,39,30,0.1)] dark:border-[rgba(250,245,238,0.08)] flex flex-col gap-2.5"><span class="font-label-sm text-[10px] text-copper uppercase font-bold tracking-wider">DeepLearning.AI // Jan 2024 — Jul 2024</span><div class="relative pl-4 space-y-2.5 before:absolute before:left-1.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-copper/30"><div class="relative flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0"></span><div class="flex flex-col"><span class="font-label-sm text-[11px] text-copper font-bold uppercase">DeepLearning.AI // Jan 2024 — Jul 2024</span><span class="font-body-sm text-xs text-espresso-muted dark:text-almond-body">Latent Diffusion Pipelines &amp; Vector Embedding Optimization</span></div></div><div class="relative flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-copper mt-1.5 -ml-[13px] shrink-0 ring-2 ring-copper/20"></span><div class="flex flex-col"><span class="font-label-sm text-[11px] text-copper font-bold uppercase">DeepLearning.AI // Jan 2024 — Jul 2024</span><span class="font-body-sm text-xs text-espresso-headline dark:text-offwhite-headline font-semibold">Autonomous Multi-Agent Orchestration &amp; Real-Time Interaction Models</span></div></div></div></div><div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Latent Diffusion</span>
+<span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-espresso-headline dark:text-offwhite-headline">Model Integration</span>
+<span class="px-2.5 py-1 rounded-full bg-cream-surface dark:bg-espresso-surface border border-[rgba(58,39,30,0.15)] dark:border-[rgba(250,245,238,0.12)] font-label-sm text-xs text-copper font-bold">DeepLearning.AI // Jan 2024 — Jul 2024</span>
+</div>
+</div>
+</div>
+</div>
+</section><section class="w-full py-20 bg-cream-base dark:bg-espresso-base border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] transition-colors duration-300" id="goals">
+<div class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin">
+<div class="flex items-center justify-between pb-10 border-b border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] mb-12">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase text-copper font-bold tracking-widest">[ 07 ]</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-espresso-headline dark:text-offwhite-headline font-bold">Professional Goals</h2>
+</div>
+<span class="font-label-sm text-label-sm uppercase text-espresso-subtle dark:text-taupe-muted tracking-wider hidden sm:block">Future Trajectory</span>
+</div>
+<div class="flex flex-col gap-10">
+<p class="font-headline-md text-2xl md:text-3xl font-semibold text-espresso-headline dark:text-offwhite-headline leading-snug max-w-4xl">
+  Advancing the next era of computing by uniting spatial ergonomics, AI-native creative tooling, and disciplined design-engineering mentorship.
+</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-6 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex flex-col gap-3 hover:border-copper/40 transition-colors">
+<span class="font-label-sm text-copper font-bold">01 // FOCUS</span>
+<h3 class="font-headline-sm text-lg font-bold text-espresso-headline dark:text-offwhite-headline">Spatial Computing Interfaces</h3>
+<p class="font-body-sm text-body-sm text-espresso-muted dark:text-almond-body">
+  Architecting calm, physically grounded mixed-reality operating systems and ambient HUDs.
+</p>
+</div>
+<div class="p-6 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex flex-col gap-3 hover:border-copper/40 transition-colors">
+<span class="font-label-sm text-copper font-bold">02 // FOCUS</span>
+<h3 class="font-headline-sm text-lg font-bold text-espresso-headline dark:text-offwhite-headline">AI-Native Creative Tools</h3>
+<p class="font-body-sm text-body-sm text-espresso-muted dark:text-almond-body">
+  Designing deterministic, node-based workflows that give engineers and artists granular creative control.
+</p>
+</div>
+<div class="p-6 rounded-xl bg-cream-card dark:bg-espresso-card border border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] flex flex-col gap-3 hover:border-copper/40 transition-colors">
+<span class="font-label-sm text-copper font-bold">03 // FOCUS</span>
+<h3 class="font-headline-sm text-lg font-bold text-espresso-headline dark:text-offwhite-headline">Design-Engineering Mentorship</h3>
+<p class="font-body-sm text-body-sm text-espresso-muted dark:text-almond-body">
+  Cultivating hybrid practitioners fluent in both Swiss typographic rigor and production shader code.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 07: CONTACT / INQUIRY -->
+<section class="w-full bg-[#18110D] text-almond-body py-24 rounded-t-3xl shadow-2xl relative overflow-hidden border-t border-[rgba(250,245,238,0.1)]" id="contact">
+<!-- Subtle Kinetic Grid Wireframe SVG with copper tone -->
+<div class="absolute inset-0 pointer-events-none opacity-10">
+<svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="dark-grid-pattern" patternUnits="userSpaceOnUse" width="40">
+<line stroke="#D95D28" stroke-width="0.75" x1="0" x2="40" y1="0" y2="0"></line>
+<line stroke="#D95D28" stroke-width="0.75" x1="0" x2="0" y1="0" y2="40"></line>
+</pattern>
+</defs>
+<rect fill="url(#dark-grid-pattern)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<div class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin relative z-10 flex flex-col gap-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left: Call to Action & Direct Coordinates -->
+<div class="lg:col-span-6 flex flex-col gap-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#201712] border border-[rgba(250,245,238,0.1)] text-copper font-label-sm text-xs uppercase tracking-widest w-fit">
+<span>[ 08 ] INQUIRY &amp; COMMISSION</span>
+</div>
+<h2 class="font-display-lg md:font-display-xl text-3xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-none text-offwhite-headline">
+  Let's build something extraordinary together.
+</h2>
+<p class="font-body-lg text-body-lg text-almond-body max-w-xl leading-relaxed">
+  I am currently taking on selective design advisory, foundational design system architecture, and full-stack spatial UX projects.
+</p>
+<!-- Direct Copy Email Action Card -->
+<div class="p-6 rounded-xl bg-[#261C16] border border-[rgba(250,245,238,0.1)] flex flex-col gap-4 max-w-md shadow-lg">
+<span class="font-label-sm text-xs uppercase tracking-wider text-taupe-muted">Direct Studio Correspondence</span>
+<div class="flex items-center justify-between gap-4">
+<span class="font-label-md text-sm md:text-base text-offwhite-headline tracking-wider font-semibold" id="studio-email">elena@ateliertechnologist.design</span>
+<button class="px-3.5 py-1.5 rounded-full bg-copper hover:bg-copper-hover text-white font-label-sm text-xs uppercase font-bold tracking-wider hover:shadow-[0_0_12px_rgba(217,93,40,0.5)] transition-all" id="copy-email-btn" onclick="navigator.clipboard.writeText('elena@ateliertechnologist.design'); this.innerHTML='COPIED'; setTimeout(()=&gt;this.innerHTML='COPY', 2000)" fdprocessedid="winp">
+  Copy
+</button>
+</div>
+</div>
+<!-- Studio Timezone & Schedule Widget -->
+<div class="grid grid-cols-2 gap-4 max-w-md">
+<div class="p-4 rounded-lg bg-[#261C16] border border-[rgba(250,245,238,0.1)] flex flex-col gap-1">
+<span class="font-label-sm text-xs text-taupe-muted uppercase">Zurich Atelier</span>
+<span class="font-headline-sm text-base text-offwhite-headline font-bold" id="zurich-time">16:29 CET</span>
+<span class="font-label-sm text-[10px] text-copper flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-copper inline-block animate-ping"></span> Active studio hours
+</span>
+</div>
+<div class="p-4 rounded-lg bg-[#261C16] border border-[rgba(250,245,238,0.1)] flex flex-col gap-1">
+<span class="font-label-sm text-xs text-taupe-muted uppercase">Meeting Booking</span>
+<a class="font-headline-sm text-base text-copper hover:text-offwhite-headline font-bold flex items-center gap-1 transition-colors" href="#">
+<span>Book 30-min Call</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+<span class="font-label-sm text-[10px] text-taupe-muted">Via Cal.com • Instant</span>
+</div>
+</div>
+</div>
+<!-- Right: Inquiry Form Module -->
+<div class="lg:col-span-6 bg-[#201712]/90 border border-[rgba(250,245,238,0.12)] rounded-2xl p-6 md:p-10 backdrop-blur-md shadow-2xl">
+<form class="flex flex-col gap-6" onsubmit="event.preventDefault(); alert('Inquiry received. Elena Vance will reply within 24 hours.');">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-xs uppercase tracking-wider text-taupe-muted">Nature of Collaboration</label>
+<div class="flex flex-wrap gap-2 pt-1" id="collaboration-types">
+<button class="form-pill px-3 py-1.5 rounded-full border border-copper bg-copper/15 font-label-sm text-xs uppercase text-copper transition-colors font-semibold" type="button" fdprocessedid="16y7le">Project Inquiry</button>
+<button class="form-pill px-3 py-1.5 rounded-full border border-[rgba(250,245,238,0.12)] font-label-sm text-xs uppercase text-almond-body hover:border-copper hover:text-white transition-colors" type="button" fdprocessedid="zkx0np">Design Advisory</button>
+<button class="form-pill px-3 py-1.5 rounded-full border border-[rgba(250,245,238,0.12)] font-label-sm text-xs uppercase text-almond-body hover:border-copper hover:text-white transition-colors" type="button" fdprocessedid="8m2pf">Spatial Architecture</button>
+<button class="form-pill px-3 py-1.5 rounded-full border border-[rgba(250,245,238,0.12)] font-label-sm text-xs uppercase text-almond-body hover:border-copper hover:text-white transition-colors" type="button" fdprocessedid="tk3o4p">Keynote Speaking</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-xs uppercase tracking-wider text-taupe-muted" for="contact-name">Name / Organization</label>
+<input class="w-full px-4 py-3 rounded-md bg-[#16100C] border border-[rgba(250,245,238,0.12)] text-offwhite-headline placeholder-taupe-subtle focus:outline-none focus:border-copper font-body-md text-sm transition-colors" id="contact-name" placeholder="e.g. Maya Chen / Acme Lab" required="" type="text" fdprocessedid="tcf39">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-xs uppercase tracking-wider text-taupe-muted" for="contact-email">Email Address</label>
+<input class="w-full px-4 py-3 rounded-md bg-[#16100C] border border-[rgba(250,245,238,0.12)] text-offwhite-headline placeholder-taupe-subtle focus:outline-none focus:border-copper font-body-md text-sm transition-colors" id="contact-email" placeholder="name@company.com" required="" type="email" fdprocessedid="l19bx">
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-xs uppercase tracking-wider text-taupe-muted" for="project-scope">Brief Project Scope &amp; Timeline</label>
+<textarea class="w-full px-4 py-3 rounded-md bg-[#16100C] border border-[rgba(250,245,238,0.12)] text-offwhite-headline placeholder-taupe-subtle focus:outline-none focus:border-copper font-body-md text-sm transition-colors resize-none" id="project-scope" placeholder="Describe the problem, strategic aims, expected timeline, and target surfaces..." required="" rows="4"></textarea>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+<span class="font-label-sm text-xs text-taupe-muted tracking-wider">NDA • Strict confidentiality guaranteed</span>
+<button class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-copper hover:bg-copper-hover text-white font-label-md text-label-md uppercase font-bold tracking-wider transition-all duration-200 shadow-[0_0_18px_rgba(217,93,40,0.4)] flex items-center justify-center gap-2" type="submit" fdprocessedid="3f33m">
+<span>Dispatch Message</span>
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Social & Verification Directory Strip -->
+<div class="border-t border-[rgba(250,245,238,0.1)] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-6">
+<a class="font-label-sm text-xs uppercase text-taupe-muted hover:text-copper transition-colors" href="#">GitHub</a>
+<a class="font-label-sm text-xs uppercase text-taupe-muted hover:text-copper transition-colors" href="#">X / Twitter</a>
+<a class="font-label-sm text-xs uppercase text-taupe-muted hover:text-copper transition-colors" href="#">LinkedIn</a>
+<a class="font-label-sm text-xs uppercase text-taupe-muted hover:text-copper transition-colors" href="#">ReadCV</a>
+<a class="font-label-sm text-xs uppercase text-taupe-muted hover:text-copper transition-colors" href="#">Are.na</a>
+</div>
+<span class="font-label-sm text-xs text-taupe-muted uppercase tracking-widest">PGP Fingerprint: <span class="text-copper">4F2A 9C10 BE88 33D1</span></span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-cream-surface dark:bg-[#120D0A] border-t border-[rgba(58,39,30,0.12)] dark:border-[rgba(250,245,238,0.1)] transition-colors duration-300">
+<div class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<div class="md:col-span-4 flex flex-col gap-space-xs">
+<span class="font-headline-sm text-headline-sm uppercase text-espresso-headline dark:text-offwhite-headline font-bold">Elena Vance Studio</span>
+<p class="font-label-sm text-label-sm text-espresso-subtle dark:text-taupe-muted uppercase tracking-wider">© 2024. All rights reserved. Rigorous form, fluid code.</p>
+</div>
+<div class="md:col-span-3 flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-copper font-bold">Studio Clocks</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-espresso-muted dark:text-taupe-muted uppercase">Zurich • 09:42 CET</span>
+<span class="font-label-sm text-label-sm text-espresso-muted dark:text-taupe-muted uppercase">London • 08:42 GMT</span>
+</div>
+</div>
+<div class="md:col-span-3 flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-copper font-bold">Colophon &amp; Index</span>
+<div class="flex flex-wrap gap-x-space-md gap-y-1">
+<a class="font-label-sm text-label-sm uppercase text-espresso-muted dark:text-taupe-muted hover:text-copper transition-colors duration-150" href="#">ReadCV</a>
+<a class="font-label-sm text-label-sm uppercase text-espresso-muted dark:text-taupe-muted hover:text-copper transition-colors duration-150" href="#">Substack</a>
+<a class="font-label-sm text-label-sm uppercase text-espresso-muted dark:text-taupe-muted hover:text-copper transition-colors duration-150" href="#">GitHub</a>
+<a class="font-label-sm text-label-sm uppercase text-espresso-muted dark:text-taupe-muted hover:text-copper transition-colors duration-150" href="#">Arena</a>
+<a class="font-label-sm text-label-sm uppercase text-espresso-muted dark:text-taupe-muted hover:text-copper transition-colors duration-150" href="#">Twitter/X</a>
+</div>
+</div>
+<div class="md:col-span-2 flex md:justify-end items-start">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm uppercase text-copper hover:text-espresso-headline dark:hover:text-offwhite-headline transition-colors duration-150 font-bold" href="#top">
+<span class="material-symbols-outlined text-sm">north</span>
+<span>Back to Top</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Interactive Scripts: Dual Theme Switcher & Filters -->
+<script>
+  (function() {
+    // Theme toggle management
+    const htmlEl = document.documentElement;
+    const btnLight = document.getElementById('theme-btn-light');
+    const btnDark = document.getElementById('theme-btn-dark');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        btnDark.classList.add('bg-copper', 'text-white', 'shadow-sm');
+        btnDark.classList.remove('text-espresso-muted', 'dark:text-taupe-muted');
+        btnLight.classList.remove('bg-copper', 'text-white', 'shadow-sm');
+        btnLight.classList.add('text-espresso-muted', 'dark:text-taupe-muted');
+      } else {
+        htmlEl.classList.remove('dark');
+        btnLight.classList.add('bg-copper', 'text-white', 'shadow-sm');
+        btnLight.classList.remove('text-espresso-muted', 'dark:text-taupe-muted');
+        btnDark.classList.remove('bg-copper', 'text-white', 'shadow-sm');
+        btnDark.classList.add('text-espresso-muted', 'dark:text-taupe-muted');
+      }
+    }
+
+    if (btnLight && btnDark) {
+      btnLight.addEventListener('click', () => applyTheme(false));
+      btnDark.addEventListener('click', () => applyTheme(true));
+    }
+
+    // Projects Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => {
+          btn.classList.remove('bg-copper', 'text-white', 'font-bold', 'active', 'shadow-[0_0_12px_rgba(217,93,40,0.35)]');
+          btn.classList.add('bg-cream-surface', 'dark:bg-espresso-card', 'text-espresso-muted', 'dark:text-taupe-muted');
+        });
+
+        button.classList.remove('bg-cream-surface', 'dark:bg-espresso-card', 'text-espresso-muted', 'dark:text-taupe-muted');
+        button.classList.add('bg-copper', 'text-white', 'font-bold', 'active', 'shadow-[0_0_12px_rgba(217,93,40,0.35)]');
+
+        const filterValue = button.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          if (filterValue === 'all') {
+            card.style.display = 'block';
+          } else {
+            const categories = card.getAttribute('data-category') || '';
+            if (categories.includes(filterValue)) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          }
+        });
+      });
+    });
+
+    // Form pills
+    const formPills = document.querySelectorAll('.form-pill');
+    formPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        formPills.forEach(p => {
+          p.classList.remove('bg-copper/15', 'text-copper', 'border-copper', 'font-semibold');
+          p.classList.add('border-[rgba(250,245,238,0.12)]', 'text-almond-body');
+        });
+        pill.classList.add('bg-copper/15', 'text-copper', 'border-copper', 'font-semibold');
+        pill.classList.remove('border-[rgba(250,245,238,0.12)]', 'text-almond-body');
+      });
+    });
+
+    // Real-time Zurich clock
+    function updateTime() {
+      const timeEl = document.getElementById('zurich-time');
+      if (timeEl) {
+        const now = new Date();
+        const options = { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', hour12: false };
+        timeEl.textContent = now.toLocaleTimeString('de-CH', options) + ' CET';
+      }
+    }
+    setInterval(updateTime, 30000);
+    updateTime();
+  })();
+</script>
+
+
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>

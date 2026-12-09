@@ -1,0 +1,16 @@
+{
+  "$schema": "https://aka.ms/staticwebapp.config.json",
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/assets/*", "/favicon.ico"]
+  },
+  "mimeTypes": {
+    ".pdf": "application/pdf"
+  },
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/index.html",
+      "statusCode": 200
+    }
+  }
+}
